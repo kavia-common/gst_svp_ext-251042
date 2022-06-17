@@ -25,7 +25,7 @@
 #include <unistd.h> // for getipd()
 
 static bool s_VerboseLog = false;
-void GstSvpLogging(eLogLevel level, const char* function, int line, const char * format, ...)
+void GstSvpLogging(eSVPLogLevel level, const char* function, int line, const char * format, ...)
 {    
 #define LOG_MESSAGE_SIZE 4096
     char logMessage[LOG_MESSAGE_SIZE];

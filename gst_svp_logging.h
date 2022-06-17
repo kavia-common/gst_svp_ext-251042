@@ -27,16 +27,16 @@
 #include <stdarg.h>
 
 #define LOG(level, ...) GstSvpLogging(level, __FUNCTION__, __LINE__, __VA_ARGS__)
-typedef enum eLogLevel_
+typedef enum eSVPLogLevel_
 {
     eTrace,
     eWarning,
     eError
-} eLogLevel;
+} eSVPLogLevel;
 
 #define BUF_SIZE 8192
 
-void GstSvpLogging(eLogLevel level, const char* function, int line, const char * format, ...);
+void GstSvpLogging(eSVPLogLevel level, const char* function, int line, const char * format, ...);
 void DebugBinaryData(char* szName, uint8_t* pData, size_t nSize);
 
 #endif // __GST_SVP_LOGGING_H__

@@ -19,6 +19,9 @@
 CXXFLAGS += -Wno-attributes -Wall -g -fpermissive -std=c++1y -fPIC
 EXTRA_LDFLAGS = -lglib-2.0 -Wl,-rpath=../../,-rpath=./ -L./
 
+# Link to RDKPerf component
+EXTRA_LDFLAGS += -lrdkperf -lperftool
+
 SOURCES = \
 	gst_svp_meta.cpp \
 	gst_svp_performance.cpp \

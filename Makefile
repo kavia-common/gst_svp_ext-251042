@@ -26,7 +26,8 @@ SOURCES = \
 	gst_svp_meta.cpp \
 	gst_svp_performance.cpp \
 	gst_svp_logging.cpp \
-	gst_svp_scopedlock.cpp
+	gst_svp_scopedlock.cpp \
+	gst_svp_secure_buffers.cpp
 
 include device/platform.inc
 

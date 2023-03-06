@@ -18,6 +18,43 @@
 */
 #include "gst_svp_meta.h"
 #include "gst_svp_meta_private.h"
+#include "gst_svp_logging.h"
+
+// Default implementation forward declaration
+uint32_t svp_allocate_secure_buffers_impl_default(void** ppInBuf, void** ppOutBuf, const uint8_t* pInData, const size_t nDataLen);
+uint32_t svp_release_secure_buffers_impl_default(void* pInBuf, void* pOutBuf, uint8_t* pDataOut, size_t nDataOutMax, void* pContext);
+
+static struct {
+    svp_allocate_secure_buffers_t   svp_allocate_secure_buffers;
+    svp_release_secure_buffers_t    svp_release_secure_buffers;
+}s_gst_svp_context;
+
+void  __attribute__((weak)) gst_svp_init_device_context()
+{
+    // Devices may implement this function to register
+    // its own specific implementations.
+    LOG(eTrace, "gst_svp_init_device_context not implemented for this device\n");
+}
+
+static void __attribute__((constructor)) gst_svp_init();
+static void __attribute__((destructor)) gst_svp_terminate();
+
+// This function is assigned to execute as a library init
+//  using __attribute__((constructor))
+static void gst_svp_init()
+{
+    s_gst_svp_context.svp_allocate_secure_buffers = &svp_allocate_secure_buffers_impl_default;
+    s_gst_svp_context.svp_release_secure_buffers = &svp_release_secure_buffers_impl_default;
+
+    gst_svp_init_device_context();
+}
+
+// This function is assigned to execute as library unload
+// using __attribute__((destructor))
+static void gst_svp_terminate()
+{
+
+}
 
 gboolean gst_svp_ext_get_context(void ** ppContext, context_type type, unsigned int rpcID)
 {
@@ -101,5 +138,27 @@ gboolean gst_buffer_append_init_metadata(GstBuffer * buffer)
 {
     RDKPerf perf(__FUNCTION__);
     return  gst_buffer_append_init_metadata_impl(buffer);
+}
+
+uint32_t svp_allocate_secure_buffers(void** ppInBuf, void** ppOutBuf, const uint8_t* pInData, const size_t nDataLen)
+{
+    RDKPerf perf(__FUNCTION__);
+    return s_gst_svp_context.svp_allocate_secure_buffers(ppInBuf, ppOutBuf, pInData, nDataLen);
+}
+
+uint32_t svp_release_secure_buffers(void* pInBuf, void* pOutBuf, uint8_t* pDataOut, size_t nDataOutMax, void* pContext)
+{
+    RDKPerf perf(__FUNCTION__);
+    return s_gst_svp_context.svp_release_secure_buffers(pInBuf, pOutBuf, pDataOut, nDataOutMax, pContext);
+}
+
+void svp_allocate_secure_buffers_set(svp_allocate_secure_buffers_t pFunc)
+{
+    s_gst_svp_context.svp_allocate_secure_buffers = pFunc;
+}
+
+void svp_release_secure_buffers_set(svp_release_secure_buffers_t pFunc)
+{
+    s_gst_svp_context.svp_release_secure_buffers = pFunc;
 }
 

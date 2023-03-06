@@ -94,5 +94,8 @@ gboolean svp_buffer_free_token(void *token);
 gboolean svp_pipeline_buffers_available(void * pContext, media_type mediaType);
 gboolean gst_buffer_append_init_metadata(GstBuffer * buffer);
 
+uint32_t svp_allocate_secure_buffers(void** ppInBuf, void** ppOutBuf, const uint8_t* pInData, const size_t nDataLen);
+uint32_t svp_release_secure_buffers(void* pInBuf, void* pOutBuf, uint8_t* pDataOut, size_t nDataOutMax, void* pContext);
+
 G_END_DECLS
 #endif /* __GST_BUFFER_SVP_H__ */

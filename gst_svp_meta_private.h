@@ -45,5 +45,15 @@ gboolean svp_buffer_free_token_impl(void *token);
 gboolean svp_pipeline_buffers_available_impl(void * pContext, media_type mediaType);
 gboolean gst_buffer_append_init_metadata_impl(GstBuffer * buffer);
 
+typedef uint32_t (*svp_allocate_secure_buffers_t)(void** ppInBuf, void** ppOutBuf, const uint8_t* pInData, const size_t nDataLen);
+typedef uint32_t (*svp_release_secure_buffers_t)(void* pInBuf, void* pOutBuf, uint8_t* pDataOut, size_t nDataOutMax, void* pContext);
+
+void svp_allocate_secure_buffers_set(svp_allocate_secure_buffers_t pFunc);
+void svp_release_secure_buffers_set(svp_release_secure_buffers_t pFunc);
+
+// Devices may implement this function to register
+// its own specific implementations.
+void gst_svp_init_device_context(void);
+
 G_END_DECLS
 #endif /* __GST_BUFFER_SVP_PRIVATE_H__ */

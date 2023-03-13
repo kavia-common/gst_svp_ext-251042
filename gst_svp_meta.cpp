@@ -86,16 +86,16 @@ gboolean gst_svp_ext_transform_caps(GstCaps **caps, gboolean bEncrypted)
     return gst_svp_ext_transform_caps_impl(caps, bEncrypted);
 }
 
-gboolean gst_buffer_append_svp_transform(void * pContext, GstBuffer* buffer, GstBuffer* subSampleBuffer, const guint32 subSampleCount, guint8* encryptedData)
+gboolean gst_buffer_append_svp_transform(void * pContext, GstBuffer* buffer, GstBuffer* subSampleBuffer, const guint32 subSampleCount, guint8* encryptedData, const guint32 mappedDataSize)
 {
     RDKPerf perf(__FUNCTION__);
-    return gst_buffer_append_svp_transform_impl(pContext, buffer, subSampleBuffer, subSampleCount, encryptedData);
+    return gst_buffer_append_svp_transform_impl(pContext, buffer, subSampleBuffer, subSampleCount, encryptedData, mappedDataSize);
 }
 
-gboolean gst_buffer_append_svp_metadata(GstBuffer* buffer,  svp_meta_data_t* svp_metadata)
+gboolean gst_buffer_append_svp_metadata(GstBuffer* buffer,  svp_meta_data_t* svp_metadata, const guint32 mappedDataSize)
 {
     RDKPerf perf(__FUNCTION__);
-    return gst_buffer_append_svp_metadata_impl(buffer,svp_metadata);
+    return gst_buffer_append_svp_metadata_impl(buffer,svp_metadata,mappedDataSize);
 }
 
 gboolean svp_buffer_to_token(void * pContext, void* svp_handle, void* svp_token)
